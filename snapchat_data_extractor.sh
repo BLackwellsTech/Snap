@@ -1,5 +1,4 @@
 rm -r /storage/emulated/0/snapchat_exports
-
 mkdir -v /storage/emulated/0/snapchat_exports
 cp -r /data/data/com.snapchat.android/files/file_manager/chat_snap /storage/emulated/0/snapchat_exports
 cp -r /data/data/com.snapchat.android/files/file_manager/story_snap /storage/emulated/0/snapchat_exports
@@ -7,6 +6,7 @@ cp /data/data/com.snapchat.android/files/file_manager/snap_first_frame/* /storag
 cp -r /data/data/com.snapchat.android/files/file_manager/snap /storage/emulated/0/snapchat_exports
 cp -r /data/data/com.snapchat.android/files/file_manager/posted_story_snap /storage/emulated/0/snapchat_exports
 cp -r /data/data/com.snapchat.android/files/file_manager/memories_media /storage/emulated/0/snapchat_exports
+cp -r /data/data/com.snapchat.android/files/file_manager/memories_thumbnail /storage/emulated/0/snapchat_exports
 #cp -r /data/data/com.snapchat.android/files/file_manager/memories_overlay /storage/emulated/0/snapchat_exports
 cp -r /data/data/com.snapchat.android/files/file_manager/media_package_thumb /storage/emulated/0/snapchat_exports
 cp -r /data/data/com.snapchat.android/files/file_manager/external_sticker /storage/emulated/0/snapchat_exports
