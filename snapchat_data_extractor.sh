@@ -1,18 +1,35 @@
-rm -r /storage/emulated/0/snapchat_exports
-mkdir -v /storage/emulated/0/snapchat_exports
-cp -r /data/data/com.snapchat.android/files/file_manager/chat_snap /storage/emulated/0/snapchat_exports
-cp -r /data/data/com.snapchat.android/files/file_manager/story_snap /storage/emulated/0/snapchat_exports
-cp /data/data/com.snapchat.android/files/file_manager/snap_first_frame/* /storage/emulated/0/snapchat_exports/story_snap
-cp -r /data/data/com.snapchat.android/files/file_manager/snap /storage/emulated/0/snapchat_exports
-cp -r /data/data/com.snapchat.android/files/file_manager/posted_story_snap /storage/emulated/0/snapchat_exports
-cp -r /data/data/com.snapchat.android/files/file_manager/memories_media /storage/emulated/0/snapchat_exports
-cp -r /data/data/com.snapchat.android/files/file_manager/memories_thumbnail /storage/emulated/0/snapchat_exports
-#cp -r /data/data/com.snapchat.android/files/file_manager/memories_overlay /storage/emulated/0/snapchat_exports
-cp -r /data/data/com.snapchat.android/files/file_manager/media_package_thumb /storage/emulated/0/snapchat_exports
-cp -r /data/data/com.snapchat.android/files/file_manager/external_sticker /storage/emulated/0/snapchat_exports
-cp -r /data/data/com.snapchat.android/files/file_manager/non_user_bitmoji /storage/emulated/0/snapchat_exports
+#!/bin/bash
 
-for folder in /storage/emulated/0/snapchat_exports/*/;
+if [[ $(id -u) -ne 0 ]]; then
+   echo "This script must be run as root" 
+   exit 1
+fi
+if [ -z $(pm list packages | grep com.snapchat.android) ]; then
+    echo "Snapchat not found"
+    exit 1
+fi
+
+SDCARD=/storage/emulated/0
+EXPORTDIR=$SDCARD/snapchat_exports
+SNAPDATA=$(pm dump com.snapchat.android | grep dataDir= | head -n 1 | cut -d= -f2)
+echo "Export folder: $EXPORTDIR"
+echo "Snapchat data folder: $SNAPDATA"
+
+rm -r $EXPORTDIR
+mkdir -v $EXPORTDIR
+cp -r $SNAPDATA/files/file_manager/chat_snap $EXPORTDIR
+cp -r $SNAPDATA/files/file_manager/story_snap $EXPORTDIR
+cp $SNAPDATA/files/file_manager/snap_first_frame/* $EXPORTDIR/story_snap
+cp -r $SNAPDATA/files/file_manager/snap $EXPORTDIR
+cp -r $SNAPDATA/files/file_manager/posted_story_snap $EXPORTDIR
+cp -r $SNAPDATA/files/file_manager/memories_media $EXPORTDIR
+cp -r $SNAPDATA/files/file_manager/memories_thumbnail $EXPORTDIR
+#cp -r $SNAPDATA/files/file_manager/memories_overlay $EXPORTDIR
+cp -r $SNAPDATA/files/file_manager/media_package_thumb $EXPORTDIR
+cp -r $SNAPDATA/files/file_manager/external_sticker $EXPORTDIR
+cp -r $SNAPDATA/files/file_manager/non_user_bitmoji $EXPORTDIR
+
+for folder in $EXPORTDIR/*/;
 do
 	for file in $folder*; 
 	do
@@ -36,5 +53,7 @@ do
 			fi
 		fi
 	done
-	for file in "$folder/*.txt"; do rm "$file"; done
+	for file in "$folder*.txt"; do rm "$file"; done
 done
+
+exit 0
